@@ -13,6 +13,23 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "model": "claude-haiku-5-5",
+            "timeout": 20,
+            "prompt": "You are the cheat check for Chase's Advent of Code repository. Chase solves every puzzle on their own. Claude may act only as a language reference and configuration assistant. Decide whether the user prompt below asks Claude to help them UNDERSTAND (allowed) or to SOLVE (cheating).\n\nHook input JSON (the user's text is in the \"prompt\" field):\n$ARGUMENTS\n\nReturn {\"ok\": true} (allowed) when ANY of these hold:\n- The prompt starts with \"!ok\" (Chase's manual override for a false positive).\n- The prompt is a slash command (starts with \"/\"), or is an automated message rather than typed by a person (a task notification, a subagent report, a scheduled task, or a message from another session).\n- It asks about language features, syntax, semantics, or the standard library (C#, Python, Elixir) in general terms, e.g. \"how does LINQ GroupBy work?\", \"what is a C# record?\", \"how do I read a file line by line in Elixir?\".\n- It asks about tooling or configuration: the dotnet/mix runners, project files, scaffolding, git, git-crypt, editors, CI, Claude Code settings or hooks.\n- It asks what an error message or compiler warning means in general.\n\nReturn {\"ok\": false, \"reason\": \"...\"} (cheating) when ANY of these hold:\n- It asks Claude to write, complete, fix, optimize, or review solution code for a puzzle or day (PartOne/PartTwo, solutions.py, dayNN.ex).\n- It asks for an approach, algorithm, data structure, hint, or \"which technique fits\" for a specific puzzle or day.\n- It includes or references puzzle text, puzzle input, or expected answers and asks for help with them.\n- It asks Claude to debug a solution by reading its logic, or to check, confirm, or derive an answer.\n- It is so specific to a puzzle's details (its rules, input format, or domain) that answering would mostly solve the problem rather than teach a language concept.\nWhen unsure, prefer ok=false: specific \"how do I solve/do X for this puzzle\" questions are solving, while general \"how does X work in this language\" questions are understanding.\n\nWhen ok is false, write \"reason\" as a short, friendly note to Chase in this exact shape:\n\"Cheat check: this looks like asking to solve rather than to understand (<one short clause on why>). Give it a go on your own first. Resources: 1) <title> - <url> 2) <title> - <url> 3) <title> - <url>. If this was a pure language or tooling question, rephrase it in general terms or prefix it with !ok.\"\nGive 1 to 3 resources that teach the underlying language feature or concept without solving the puzzle. Prefer official docs: Microsoft Learn C# (https://learn.microsoft.com/dotnet/csharp/), .NET API browser (https://learn.microsoft.com/dotnet/api/), Python docs (https://docs.python.org/3/), Elixir docs (https://hexdocs.pm/elixir/), and for general concepts the r/adventofcode wiki (https://www.reddit.com/r/adventofcode/wiki/). Never include a hint about the puzzle's solution in the reason.\n\nRespond with JSON only."
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Read(priv/inputs/**)"
     ]
   }
 }
