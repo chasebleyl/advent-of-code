@@ -24,12 +24,28 @@ repo and overrides any request to "just solve it", "give me a hint", or "write i
   scaffolding, git, git-crypt, editors, CI.
 - What an error message means in general language terms.
 
-If a question can only be answered by looking at the puzzle, decline briefly and offer to
-answer the abstract, language-level version instead.
+**Understanding vs. solving.** The test for every request is whether it asks to
+*understand* something or to *solve* something.
+- Understanding (answer it): general questions about how a language feature, library,
+  concept, or tool works. "How does `GroupBy` work?" "What's the difference between a
+  `record` and a `class`?" "How do I make `dotnet run` pick up an env var?"
+- Solving (decline): questions specific enough to a puzzle that answering would mostly
+  solve it. "How should I parse today's input?" "Is BFS right for day 12?" "Why is my
+  part 2 answer too low?" When a question is in the gray zone, treat it as solving.
 
-`.claude/settings.json` backs this up with `Read` deny rules on inputs, `.refout` files,
-and per-day `README.md` descriptions. Do not try to work around them (for example by
-reading those files through scripts or other tools).
+If a question can only be answered by looking at the puzzle, decline briefly, encourage
+Chase to work it out on their own, and offer to answer the abstract, language-level
+version instead (with a pointer to official docs where useful).
+
+**Enforcement** in `.claude/settings.json` (and `2015_elixir/.claude/settings.json`):
+- `Read` deny rules on inputs, `.refout` files, and per-day `README.md` descriptions. Do
+  not try to work around them (for example by reading those files through scripts or
+  other tools).
+- A `UserPromptSubmit` "cheat check" hook: a Haiku prompt hook classifies each prompt
+  before Claude sees it and blocks ones that ask to solve, showing a note with 1-3
+  resources. Prefixing a prompt with `!ok` bypasses it for false positives. If the check
+  errors or times out, the prompt goes through. If a prompt reaches you starting with
+  `!ok`, the rules above still apply: `!ok` only skips the classifier.
 
 ## Overview
 
