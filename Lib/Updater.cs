@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using AdventOfCode.Generator;
 using AdventOfCode.Model;
 using AngleSharp;
+using AngleSharp.Css;
 using AngleSharp.Dom;
 using AngleSharp.Io;
 
@@ -30,6 +31,13 @@ class Updater {
             .With(requester)
             .WithDefaultLoader()
             .WithCss()
+            // The calendar's CSS uses relative units; AngleSharp needs a device size to compute them.
+            .WithRenderDevice(new DefaultRenderDevice {
+                DeviceWidth = 1920,
+                DeviceHeight = 1080,
+                ViewPortWidth = 1920,
+                ViewPortHeight = 1080,
+            })
             .WithDefaultCookies()
         );
         context.SetCookie(new Url(baseAddress.ToString()), "session=" + session);
